@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Input Data Sistem Pakar - Sehatku</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .data-list {
+            margin-top: 25px;
+        }
+
+        .data-item {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 5px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Input Data Sistem Pakar</h2>
+
+    <div class="form-group">
+        <label>Gejala</label>
+        <input type="text" id="gejala" placeholder="Contoh: Sakit kepala">
+    </div>
+
+    <div class="form-group">
+        <label>Penyakit</label>
+        <input type="text" id="penyakit" placeholder="Contoh: Influenza">
+    </div>
+
+    <div class="form-group">
+        <label>Solusi / Penanganan</label>
+        <textarea id="solusi" placeholder="Masukkan solusi atau saran penanganan"></textarea>
+    </div>
+
+    <button onclick="simpanData()">Simpan Data</button>
+
+    <div class="data-list" id="dataList"></div>
+</div>
+
+<script>
+    const database = [];
+
+    function simpanData() {
+        const gejala = document.getElementById("gejala").value;
+        const penyakit = document.getElementById("penyakit").value;
+        const solusi = document.getElementById("solusi").value;
+
+        if (gejala === "" || penyakit === "" || solusi === "") {
+            alert("Semua data harus diisi!");
+            return;
+        }
+
+        const data = {
+            gejala: gejala,
+            penyakit: penyakit,
+            solusi: solusi
+        };
+
+        database.push(data);
+        tampilkanData();
+
+        document.getElementById("gejala").value = "";
+        document.getElementById("penyakit").value = "";
+        document.getElementById("solusi").value = "";
+    }
+
+    function tampilkanData() {
+        const list = document.getElementById("dataList");
+        list.innerHTML = "";
+
+        database.forEach((item, index) => {
+            list.innerHTML += `
+                <div class="data-item">
+                    <strong>Gejala:</strong> ${item.gejala}<br>
+                    <strong>Penyakit:</strong> ${item.penyakit}<br>
+                    <strong>Solusi:</strong> ${item.solusi}
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>

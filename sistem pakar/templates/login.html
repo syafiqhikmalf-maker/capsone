@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sehatku</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('background.jpg') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #fff;
+            width: 350px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #27ae60;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .link a {
+            color: #2ecc71;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Login Sehatku</h2>
+
+    <form onsubmit="login(event)">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Masukkan email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Masukkan password" required>
+        </div>
+
+        <div class="form-group">
+            <label>Login Sebagai</label>
+            <select id="role" required>
+                <option value="">-- Pilih Role --</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="link">
+        Belum punya akun? <a href="register.html">Daftar</a>
+    </div>
+</div>
+
+<script>
+function login(event) {
+    event.preventDefault();
+
+    const role = document.getElementById("role").value;
+
+    if (role === "") {
+        alert("Pilih role login terlebih dahulu");
+        return;
+    }
+
+    // Simpan status login dan role
+    localStorage.setItem("login", "true");
+    localStorage.setItem("role", role);
+
+    // Arahkan sesuai role
+    if (role === "admin") {
+        window.location.href = "database.html"; // halaman admin
+    } else {
+        window.location.href = "index.html"; // halaman user
+    }
+}
+</script>
+
+</body>
+</html>

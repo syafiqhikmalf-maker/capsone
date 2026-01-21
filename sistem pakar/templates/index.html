@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sehatku - Wellness Journey</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1506126613408-eca07ce68773');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            color: white;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo-area h1 {
+            font-size: 48px;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .features-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        /* DIAGNOSA BOX */
+        .diagnosa-box {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card h2 {
+            color: #4CAF50;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero-section">
+    <div class="container">
+        <div style="text-align:right; margin-bottom:20px;">
+    <a href="login.html" style="
+        background:#27ae60;
+        color:white;
+        padding:10px 20px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:bold;
+    ">
+        Login
+    </a>
+</div>
+
+        <div class="logo-area">
+            <h1>Selamat Datang</h1>
+            <h1>Di Sehatku</h1>
+
+            <div class="features-icons">
+                <div class="icon-circle"><i class="fas fa-apple-alt"></i></div>
+                <div class="icon-circle"><i class="fas fa-dumbbell"></i></div>
+                <div class="icon-circle"><i class="fas fa-brain"></i></div>
+            </div>
+
+            <p class="tagline">Silahkan Isi Gejala Penyakit Yang Anda Rasakan</p>
+        </div>
+
+        <!-- DIAGNOSA -->
+        <div class="diagnosa-box">
+            <h3 style="text-align:center;">Diagnosa Mandiri</h3>
+
+            <div class="form-group">
+                <label>Pilih Gejala</label>
+                <select id="inputGejala">
+                    <option value="">-- Pilih Gejala --</option>
+
+                    <!-- gangguan saluran pernafasan (batuk & pilek) -->
+                    <option value="Bersin-Bersin">Bersin-Bersin</option>
+                    <option value="Hidung Tersumbat">Hidung Tersumbat</option>
+                    <option value="Sakit Tenggorokan Ringan">Sakit Tenggorokan Ringan</option>
+                    <option value="Mata Berair">Mata Berair</option>
+
+                    <!-- gangguan saluran pernafasan (influenza) -->
+                    <option value="Menggigil">Menggigil</option>
+                    <option value="Pegal-pegal">Pegal-pegal</option>
+                    <option value="Sakit Kepala">Sakit Kepala</option>
+
+                    <!-- gangguan pencernaan (diare) -->
+                    <option value="Buang Air Besar">Buang Air Besar</option>
+                    <option value="Kram Perut Ringan">Kram Perut Ringan</option>
+
+                    <!-- Konstipasi (sembelit) -->
+                    <option value="BAB Tidak Lancar">BAB Tidak Lancar</option>
+                    <option value="Tinja Keras">Tinja Keras</option>
+
+                    <!-- Maag(dispepsia) -->
+                    <option value="Nyeri Ulu Hati">Nyeri Ulu Hati</option>
+                    <option value="Panas Didada">Panas Didada</option>
+                    <option value="Mual">Mual</option>
+
+                    <!-- masalah kulit(panu) -->
+                    <option value="Bercak Putih & Gatal">Bercak Putih & Gatal</option>
+
+                    <!-- masalah kulit(jerawat) -->
+                    <option value="Benjolan Diwajah">Benjolan Diwajah</option>
+                    <option value="Benjolan Dipunggung">Benjolan Dipunggung</option>
+                    <option value="Benjolan Didada">Benjolan Didada</option>
+
+                    <!-- biang keringat(miliaria) -->
+                    <option value="Bintik-bintik Kecil dan Perih">Bintik-bintik Kecil dan Perih</option>
+
+                    <!-- luka bakar ringan -->
+                    <option value="Kulit Kemerahan & Perih">Kulit Kemerahan & Perih</option>
+
+                    <!-- sakit kepala tension -->
+                    <option value="Nyeri Pada Kepala">Nyeri Pada Kepala</option>
+
+                    <!-- sariawan -->
+                    <option value="Luka Kecil pada Mulut">Luka Kecil pada Mulut</option>
+
+                    <!-- nyeri otot -->
+                    <option value="Kram Otot">Kram Otot pada Area Tertentu</option>
+
+
+                </select>
+            </div>
+
+            <button onclick="mulaiDiagnosa()">Mulai Proses Diagnosa</button>
+
+            <div id="boxHasil" style="display:none; margin-top:15px; padding:15px; border:1px solid #ddd; border-radius:8px;">
+                <h4 id="judulPenyakit" style="color:#27ae60;"></h4>
+                <p id="deskripsiHasil"></p>
+            </div>
+
+            <p class="disclaimer">
+                **Hasil diagnosa ini hanyalah perkiraan awal. Konsultasikan dengan dokter jika gejala memburuk.
+            </p>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="card">
+        <h2>Tentang Sehatku</h2>
+        <p>
+            Sehatku adalah platform layanan kesehatan digital yang membantu pengguna mengenali
+            penyakit ringan berdasarkan gejala yang dirasakan sebagai langkah awal pencegahan.
+        </p>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 Sehatku. All Rights Reserved.</p>
+</footer>
+
+<script>
+    // cek status login (dummy)
+    const isLogin = localStorage.getItem("login");
+
+    if (!isLogin) {
+        alert("Silakan login terlebih dahulu");
+        window.location.href = "login.html";
+    }
+function mulaiDiagnosa() {
+    const gejala = document.getElementById('inputGejala').value;
+    const box = document.getElementById('boxHasil');
+    const judul = document.getElementById('judulPenyakit');
+    const deskripsi = document.getElementById('deskripsiHasil');
+
+    if (gejala === "") {
+        alert("Pilih gejala terlebih dahulu");
+        return;
+    }
+
+    box.style.display = "block";
+
+    if (gejala === "Bersin-Bersin") { 
+        judul.innerText = "Diagnosa: Pilek";
+        deskripsi.innerText = "Perbanyak minum air hangat dan istirahat cukup.";
+    } else if (gejala === "Hidung Tersumbat") {
+        judul.innerText = "Diagnosa: Pilek";
+        deskripsi.innerText = "Perbanyak minum air hangat.";
+    } else if (gejala === "Sakit Tenggorokan Ringan") {
+        judul.innerText = "Diagnosa: Batuk";
+        deskripsi.innerText = "Perbanyak minum air hangat & mengkonsumsi madu.";
+    } else if (gejala === "Mata Berair") {
+        judul.innerText = "Diagnosa: Pilek";
+        deskripsi.innerText = "Gunakan obat tetes mata, kompres dengan air dingin, istirahat yang cukup.";
+    } else if (gejala === "Menggigil") {
+        judul.innerText = "Diagnosa: Influenza";
+        deskripsi.innerText = "Istirahat yang cukup, gunakan pakaian hangat, minum air hangat dan dikompres dengan air hangat";
+    } else if (gejala === "Pegal-pegal") {
+        judul.innerText = "Diagnosis: Influenza";
+        deskripsi.innerText = "Istirahat yang cukup dan minum air yang cukup, serta kompres air hangat pada area yang pegal";
+    } else if (gejala === "Sakit Kepala") {
+        judul.innerText = "Diagnosis: Influenza";
+        deskripsi.innerText = "Istirahat yang cukup, perbanyak minum cairan, kompres air hangat/dingin dan tidur diruangan yang tenang dan redup";
+    } else if(gejala === "Buang Air Besar") {
+        judul.innerText = "Diagnosis: Diare";
+        deskripsi.innerText = "Minum banyak cairan untuk menggantikan cairan yang hilang setelah BAB, konsumsi makanan lunak & mudah dicerna serta hindari makanan pedas, asam dan berlemak";
+    } else if (gejala === "Kram Perut Ringan") {
+        judul.innerText = "Diagnosis: Diare";
+        deskripsi.innerText = "Perbanyak minum cairan, kompres air hangat pada perut, istirahat yang cukup serta makan makanan ringan & mudah dicerna";
+    } else if (gejala === "BAB Tidak Lancar") {
+        judul.innerText = "Diagnosa: Sembelit";
+        deskripsi.innerText = "Perbanyak asupan serat dari buah-buahan seperti pepaya dan pisang dan sayur-sauran seperti bayam dan brokoli, serta perbanyak minum cairan.";
+    } else if (gejala === "Tinja Keras") {
+        judul.innerText = "Diagnosa: Sembelit";
+        deskripsi.innerText = "Perbanyak asupan serat dari buah-buahan seperti pepaya dan minum air putih  6-8 gelas perhari atau lebih.";
+    } else if (gejala === "Nyeri Ulu Hati") {
+        judul.innerText = "Diagnosa: Maag(Dispepsia)";
+        deskripsi.innerText = "Pola makan yang teratur, hindari konsumsi makanan pedas dan asam.";
+    } else if (gejala === "Panas Didada") {
+        judul.innerText = "Diagnosa: Maag(Dispepsia)";
+        deskripsi.innerText = "Pola makan yang teratur, hindari konsumsi makanan pedas dan asam";
+    } else if (gejala === "Mual") {
+        judul.innerText = "Diagnosis: Maag(Dispepsia)";
+        deskripsi.innerText = "Pola makan yang teratur, hindari konsumsi makanan pedas dan asam";
+    } else if (gejala === "Bercak Putih & Gatal") {
+        judul.innerText = "Diagnosis: Panu";
+        deskripsi.innerText = "Gunakan obat panu, rutin mandi dan ganti pakaian";
+    } else if(gejala === "Benjolan Diwajah") {
+        judul.innerText = "Diagnosis: Jerawat";
+        deskripsi.innerText = "Menjaga kebersihan kulit, rajin mandi dan rutin mengganti pakaian";
+    } else if (gejala === "Benjolan Dipunggung") {
+        judul.innerText = "Diagnosis: Jerawat";
+        deskripsi.innerText = "Menjaga kebersihan kulit, rajin mandi dan rutin mengganti pakaian";
+    } else if (gejala === "Benjolan Didada") {
+        judul.innerText = "Diagnosis: Jerawat";
+        deskripsi.innerText = "Menjaga kebersihan kulit, rajin mandi dan rutin mengganti pakaian.";
+    } else if(gejala === "Bintik-bintik Kecil dan Perih") {
+        judul.innerText = "Diagnosis: Biang Keringat(Miliaria)";
+        deskripsi.innerText = "Menjaga kulit tetap sejuk, mandi menggunakan air dingin, gunakan produk perawatan kulit yang benar dan jangan menggaruk pada area yang gatal";
+    } else if(gejala === "Kulit Kemerahan & Perih") {
+        judul.innerText = "Diagnosis: Luka Bakar Ringan";
+        deskripsi.innerText = "Aliri air mengalir dengan suhu normal pada area luka bakar dan gunakan salep luka bakar";
+    } else if(gejala === "Nyeri Pada Kepala") {
+        judul.innerText = "Diagnosis: Sakit Kepala Tension";
+        deskripsi.innerText = "Tidur cukup dan teratur, peregangan & pijat pada area pelipis, bahu dan leher secara berkala";
+    } else if(gejala === "Luka Kecil pada Mulut") {
+        judul.innerText = "Diagnosis: Sariawan";
+        deskripsi.innerText = "Berkumur dengan air garam hangat, air rebusan daun siri atau konsumsi madu";
+    } else if(gejala === "Kram Otot") {
+        judul.innerText = "Diagnosis: Nyeri Otot";
+        deskripsi.innerText = "Kompres dengan air dingin untuk nyeri akibat cedera baru atau bengkak, dan kompres air hangat untuk otot tegang dan kaku. Serta istirahat yang cukup";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<script>
+/* ===============================
+   DATA GEJALA
+   =============================== */
+const gejalaData = {
+    G1: "Bersin-bersin",
+    G2: "Hidung tersumbat",
+    G3: "Sakit tenggorokan ringan",
+    G4: "Mata berair",
+    G5: "Menggigil",
+    G6: "Pegal-pegal",
+    G7: "Sakit kepala",
+    G8: "Buang air besar",
+    G9: "Kram perut ringan",
+    G10: "BAB tidak lancar",
+    G11: "Tinja keras",
+    G12: "Nyeri ulu hati",
+    G13: "Panas di dada",
+    G14: "Mual",
+    G15: "Bercak putih dan gatal",
+    G16: "Benjolan di wajah",
+    G17: "Benjolan di punggung",
+    G18: "Benjolan di dada",
+    G19: "Bintik-bintik kecil dan perih",
+    G20: "Kulit kemerahan dan perih",
+    G21: "Nyeri pada kepala",
+    G22: "Luka kecil pada mulut",
+    G23: "Kram otot"
+};
+
+/* ===============================
+   DATA SOLUSI
+   =============================== */
+const solusiData = {
+    P1: "Perbanyak minum air hangat",
+    P2: "Istirahat yang cukup",
+    P3: "Mengkonsumsi madu",
+    P4: "Gunakan obat tetes mata",
+    P5: "Kompres dengan air dingin",
+    P6: "Kompres dengan air hangat",
+    P7: "Gunakan pakaian yang nyaman",
+    P8: "Minum air yang cukup",
+    P9: "Perbanyak minum cairan",
+    P10: "Tidur di ruangan yang tenang dan redup",
+    P11: "Konsumsi makanan lunak dan mudah dicerna",
+    P12: "Hindari makanan pedas dan asam",
+    P13: "Konsumsi serat",
+    P14: "Pola makan teratur",
+    P15: "Gunakan obat panu",
+    P16: "Rutin mandi",
+    P17: "Ganti pakaian",
+    P18: "Menjaga kebersihan kulit",
+    P19: "Menjaga kulit tetap sejuk",
+    P20: "Mandi dengan air dingin",
+    P21: "Gunakan produk perawatan kulit",
+    P22: "Aliri dengan air mengalir suhu normal",
+    P23: "Gunakan salep",
+    P24: "Tidur cukup dan teratur",
+    P25: "Peregangan dan pijat secara berkala",
+    P26: "Kumur-kumur dengan air hangat"
+};
+
+/* ===============================
+   BASIS PENGETAHUAN (RULE)
+   =============================== */
+const rules = [
+    {
+        penyakit: "Flu Ringan",
+        gejala: ["G1", "G2", "G3", "G4"],
+        solusi: ["P1", "P2", "P9", "P4"]
+    },
+    {
+        penyakit: "Masuk Angin",
+        gejala: ["G5", "G6", "G7"],
+        solusi: ["P1", "P2", "P6"]
+    },
+    {
+        penyakit: "Diare Ringan",
+        gejala: ["G8", "G9"],
+        solusi: ["P8", "P9", "P11"]
+    },
+    {
+        penyakit: "Sembelit",
+        gejala: ["G10", "G11"],
+        solusi: ["P8", "P13", "P14"]
+    },
+    {
+        penyakit: "Maag",
+        gejala: ["G12", "G13", "G14"],
+        solusi: ["P11", "P12", "P14"]
+    },
+    {
+        penyakit: "Panu",
+        gejala: ["G15"],
+        solusi: ["P15", "P16", "P18"]
+    },
+    {
+        penyakit: "Jerawat",
+        gejala: ["G16", "G17", "G18"],
+        solusi: ["P21", "P17", "P18"]
+    },
+    {
+        penyakit: "Iritasi Kulit",
+        gejala: ["G19", "G20"],
+        solusi: ["P20", "P19", "P22", "P23"]
+    },
+    {
+        penyakit: "Sakit Kepala",
+        gejala: ["G7", "G21"],
+        solusi: ["P24", "P10"]
+    },
+    {
+        penyakit: "Sariawan",
+        gejala: ["G22"],
+        solusi: ["P26", "P3"]
+    },
+    {
+        penyakit: "Kram Otot",
+        gejala: ["G23"],
+        solusi: ["P25", "P6"]
+    }
+];
+
+/* ===============================
+   MESIN INFERENSI
+   FORWARD CHAINING
+   =============================== */
+function diagnosa(gejalaDipilih) {
+    let hasil = [];
+
+    rules.forEach(rule => {
+        const cocok = rule.gejala.every(g =>
+            gejalaDipilih.includes(g)
+        );
+
+        if (cocok) {
+            hasil.push({
+                penyakit: rule.penyakit,
+                solusi: rule.solusi.map(kode => solusiData[kode])
+            });
+        }
+    });
+
+    return hasil;
+}
+
+/* ===============================
+   CONTOH PEMANGGILAN
+   =============================== */
+const gejalaUser = ["G1", "G2", "G3", "G4"];
+const hasilDiagnosa = diagnosa(gejalaUser);
+
+console.log(hasilDiagnosa);
+</script>
